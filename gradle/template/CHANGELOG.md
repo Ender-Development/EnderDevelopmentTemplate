@@ -15,6 +15,29 @@ Try to follow the [Common Changelog](https://common-changelog.org/) conventions.
 
 ### Miscellaneous
 
+## [2.5.0] - 2026-11-30
+
+### Changes
+
+- remove maven shield on template repo
+- rename moddex shield in README.md
+- simplify dependency configuration
+- publish by default if remote ids are available
+
+### Bugfixes
+
+- typo in task names
+- allow publishing indev builds to maven
+- deploy.yml workflow using the wrong tasks
+- typo in modrinth description loader
+- README.md path
+
+### Miscellaneous
+
+- more code folding section
+- update gradle 9.9.2 -> 9.9.3
+- spotless
+
 ## [2.4.5] - 2026-11-27
 
 ### Bugfixes
@@ -419,7 +442,8 @@ _The major refactor_
 - move functionality to `build.gradle.kts`
 - updated RFG to 2.0.6
 
-[Unreleased]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.4.5...HEAD
+[Unreleased]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.5.0...HEAD
+[2.5.0]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.4.5...2.5.0
 [2.4.5]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.4.4...2.4.5
 [2.4.4]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.4.3...2.4.4
 [2.4.3]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.4.2...2.4.3
