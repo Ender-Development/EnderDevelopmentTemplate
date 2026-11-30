@@ -624,11 +624,12 @@ publishing {
             from(components["java"])
             groupId = rootPackage
             artifactId = mod.id
-            version = when {
-                mod.id == "catalyx" -> mod.version.substringBefore("-")
-                mod.version.contains("-") -> "${mod.version.substringBefore("-")}-indev"
-                else -> mod.version
-            }
+            version =
+                when {
+                    mod.id == "catalyx" -> mod.version.substringBefore("-")
+                    mod.version.contains("-") -> "${mod.version.substringBefore("-")}-indev"
+                    else -> mod.version
+                }
         }
     }
 }
