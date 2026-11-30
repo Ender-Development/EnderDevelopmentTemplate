@@ -624,7 +624,11 @@ publishing {
             from(components["java"])
             groupId = rootPackage
             artifactId = mod.id
-            version = mod.version.takeIf { mod.id != "catalyx" } ?: mod.version.substringBefore("-")
+            version = when {
+                mod.id == "catalyx" -> mod.version.substringBefore("-")
+                mod.version.contains("-") -> "${mod.version.substringBefore("-")}-indev"
+                else -> mod.version
+            }
         }
     }
 }
@@ -1834,10 +1838,6 @@ val collectCommits =
             logger.lifecycle("Added $added changelog entries")
         }
     }
-tasks.withType<PublishToMavenRepository>().configureEach {
-    dependsOn("verifyPushed")
-    onlyIf { !utils.isTemplateRepo }
-}
 val verifyPushed =
     tasks.register("verifyPushed") {
         group = "release"
