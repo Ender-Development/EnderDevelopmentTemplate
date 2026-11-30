@@ -788,7 +788,7 @@ configure<SpotlessExtension> {
             put("kotlinVersion", libs.versions.kotlin.get())
             put("gradleVersion", project.gradle.gradleVersion)
             put("repoName", repoName)
-            put("mavenUrl", featPublishing.mavenUrl.takeIf { featPublishing.publishToMaven }.orEmpty())
+            put("mavenUrl", featPublishing.mavenUrl.takeIf { featPublishing.publishToMaven && !utils.isTemplateRepo }.orEmpty())
             put("LICENSE", readme.license)
             put("README", readme.content)
             put("SPONSOR", readme.partnership)
@@ -1166,6 +1166,7 @@ tasks.withType<Jar> {
 
 tasks.withType<JavaCompile> { options.encoding = "UTF-8" }
 // region Update Buildscripts
+
 /** Updated only when the remote first-line version is newer than the local one. */
 data class VersionedFile(
     val path: String,
@@ -1481,6 +1482,7 @@ val syncBuildScriptVersion =
         }
     }
 // endregion
+
 // region Property Documentation Generation
 enum class PropKind { PROP, LIST, ENV, FLAG }
 
