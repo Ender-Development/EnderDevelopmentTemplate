@@ -602,7 +602,7 @@ minecraft {
         injectedTags.set(props.load("tags.properties").ifEmpty { return@minecraft })
     }
 }
-
+// region Publishing
 publishing {
     repositories {
         maven {
@@ -701,7 +701,7 @@ tasks.named("publishModrinth").configure {
     dependsOn(tasks.reobfJar)
     onlyIf { props.flag("publish_to_modrinth", true) && moddexProject!!.modrinth != null }
 }
-
+// endregion
 repositories {
     maven {
         name = "CleanroomMC Maven"
@@ -858,7 +858,7 @@ configure<SpotlessExtension> {
     }
 }
 
-// Manage Access Transformers
+// region Access Transformers
 if (featAccessTransformer.enabled) {
     val atFile = file("$projectDir/src/main/resources/${featAccessTransformer.location}")
     if (atFile.exists()) {
@@ -876,7 +876,7 @@ if (featAccessTransformer.enabled) {
     // Apply ATs to both Minecraft and Forge sources/runtime patched jar
     tasks.applyJST.configure { accessTransformerFiles.from(atFile) }
 }
-
+// endregion
 val afterSync =
     tasks.register("afterSync") {
         group = "ender-development"
@@ -1165,7 +1165,7 @@ tasks.withType<Jar> {
 }
 
 tasks.withType<JavaCompile> { options.encoding = "UTF-8" }
-
+// region Update Buildscripts
 /** Updated only when the remote first-line version is newer than the local one. */
 data class VersionedFile(
     val path: String,
@@ -1480,8 +1480,8 @@ val syncBuildScriptVersion =
             }
         }
     }
-
-// Documentation Generation
+// endregion
+// region Property Documentation Generation
 enum class PropKind { PROP, LIST, ENV, FLAG }
 
 data class PropUsage(
@@ -1688,7 +1688,8 @@ val generatePropertyDocs =
             logger.lifecycle("Wrote ${propDocFile.name} (${usages.size} properties).")
         }
     }
-
+// endregion
+// region Bump Version Workflow
 val changelogGroups = listOf("Additions", "Changes", "Bugfixes", "Miscellaneous")
 val prefixToGroup = mapOf("add" to "Additions", "fix" to "Bugfixes", "misc" to "Miscellaneous")
 val changelogFile = file(if (utils.isTemplateRepo) "gradle/template/CHANGELOG.md" else "CHANGELOG.md")
@@ -1873,3 +1874,4 @@ val releaseAndPublish =
         dependsOn(pushRelease, tasks.publish, tasks.publishMods)
         doLast { delete(fileTree(layout.buildDirectory.dir("libs")) { include("*.jar") }) }
     }
+// endregion
