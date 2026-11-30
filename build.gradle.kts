@@ -1390,7 +1390,7 @@ val updateGradle =
             props["distributionUrl"] = newUrl
             props["distributionSha256Sum"] = sha
 
-            val out = props.map { (k, v) -> "$k = $v" }.sorted().joinToString("\n", prefix = "# Managed by Ender-Development.org buildscripts", postfix = "\n")
+            val out = props.map { (k, v) -> "$k = $v" }.sorted().joinToString("\n", prefix = "# Managed by Ender-Development.org buildscripts\n", postfix = "\n")
 
             propsFile.writeText(out)
 
