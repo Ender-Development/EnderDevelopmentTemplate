@@ -533,7 +533,7 @@ idea {
                 newTask("Run Obfuscated Client", "runObfClient")
                 newTask("Run Obfuscated Server", "runObfServer")
                 newTask("Build Jars", "build")
-                newTask("publish to Maven", "publish")
+                newTask("Publish to Maven", "publish")
                 newTask("Update Buildscripts", "updateBuildScript")
                 newTask("Apply Spotless", "spotlessApply")
 
