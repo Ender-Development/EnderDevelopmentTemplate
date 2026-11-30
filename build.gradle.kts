@@ -480,29 +480,24 @@ dependencies {
 
         val transitive = 'T' in flags
         val changing = 'C' in flags
+        val isRuntime = 'R' in flags
+        val isDeobf = 'D' in flags
 
-        require(!('R' in flags && 'D' in flags)) { "R and D cannot be combined in '$raw'" }
-        require(!('D' in flags && ('T' in flags || 'C' in flags))) { "D cannot be combined with T or C in '$raw'" }
+        require(!(isRuntime && isDeobf)) { "R and D cannot be combined in '$raw'" }
+        require(!(isDeobf && (transitive || changing))) { "D cannot be combined with T or C in '$raw'" }
 
-        when {
-            'R' in flags -> {
-                runtimeOnly(notation) {
+        val configuration = if (isRuntime) "runtimeOnly" else "implementation"
+        val dep =
+            if (isDeobf) {
+                rfg.deobf(notation)
+            } else {
+                (create(notation) as ExternalModuleDependency).apply {
                     isTransitive = transitive
                     isChanging = changing
                 }
             }
 
-            'D' in flags -> {
-                implementation(rfg.deobf(notation))
-            }
-
-            else -> {
-                implementation(notation) {
-                    isTransitive = transitive
-                    isChanging = changing
-                }
-            }
-        }
+        add(configuration, dep)
     }
 }
 
