@@ -55,7 +55,7 @@ output = shields.join("\n");
 > Universal Java / Kotlin Template for Minecraft 1.12 utilizing the latest tooling. If you have further questions, feel free to reach out to us.
 <!---freshmark /shields -->
 <!---freshmark description
-output = "{{readme}}".replaceAll("<br>", "\n")
+output = "{{readme}}".replaceAll("<br>", "\n").replaceAll("--- ", "    - ").replaceAll("-- ", "  - ")
 -->
 ## <img src='https://raw.githubusercontent.com/Ender-Development/.github/refs/heads/master/assets/ender-development/about.svg' alt='`~ $ java -jar about.jar`' />
 This is the successor to our [Catalyx-Template](https://github.com/Ender-Development/Catalyx-Template). The main changes are:
