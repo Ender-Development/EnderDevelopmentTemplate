@@ -1,4 +1,4 @@
-<!-- v2.5.0 -->
+<!-- v2.5.1 -->
 <!---freshmark header
 output = [
 	'#',
@@ -49,7 +49,7 @@ output = shields.join("\n");
 [![Gradle](https://img.shields.io/badge/Gradle-9.9.3-blue?logo=gradle&logoColor=02303A&color=02303A)](https://gradle.org/releases/)
 
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-2.5.0-blue?logo=semver&logoColor=FFFFFF&color=3F4551)](https://github.com/Ender-Development/EnderDevelopmentTemplate/releases/tag/2.5.0)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-2.5.1-blue?logo=semver&logoColor=FFFFFF&color=3F4551)](https://github.com/Ender-Development/EnderDevelopmentTemplate/releases/tag/2.5.1)
 [![License](https://img.shields.io/badge/License-LGPL--3.0--only-blue?logo=spdx&color=4398CC)](https://github.com/Ender-Development/EnderDevelopmentTemplate/blob/master/LICENSE)
 
 > Universal Java / Kotlin Template for Minecraft 1.12 utilizing the latest tooling. If you have further questions, feel free to reach out to us.
