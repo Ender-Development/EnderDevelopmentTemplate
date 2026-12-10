@@ -7,6 +7,10 @@ Try to follow the [Common Changelog](https://common-changelog.org/) conventions.
 
 ## [Unreleased]
 
-## [0.1.0] - 20XX-XX-XX
+### Additions
 
-_Initial release._
+### Changes
+
+### Bugfixes
+
+### Miscellaneous
