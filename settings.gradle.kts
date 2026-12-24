@@ -47,7 +47,7 @@ pluginManagement {
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-    id("org.ajoberstar.reckon.settings") version "2.0.0"
+    id("org.ajoberstar.reckon.settings") version "2.0.1"
 }
 
 extensions.configure<ReckonExtension> {
